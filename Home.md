@@ -2,25 +2,25 @@ See http://solidity.readthedocs.io/en/v0.3.1/solidity-by-example.html on how to 
 
 Sample Smart-Contract
 
-pragma solidity ^0.4.11;
+**pragma** solidity ^0.4.11;
 
-contract Migrations {
+**contract** Migrations {
   address public owner;
   uint public last_completed_migration;
 
-  modifier restricted() {
+  **modifier** restricted() {
     if (msg.sender == owner) _;
   }
 
-  function Migrations() {
+  **function** Migrations() {
     owner = msg.sender;
   }
 
-  function setCompleted(uint completed) restricted {
+  **function** setCompleted(uint completed) restricted {
     last_completed_migration = completed;
   }
 
-  function upgrade(address new_address) restricted {
+  **function** upgrade(address new_address) restricted {
     Migrations upgraded = Migrations(new_address);
     upgraded.setCompleted(last_completed_migration);
   }
